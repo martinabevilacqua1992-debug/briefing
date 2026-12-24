@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Briefing Riservato: Il Drop di Natale</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel per i titoli fantasy/epici e Inter per la leggibilità -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fantasy: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#091428',
+                        abyss: '#0a0e1a',
+                        gold: {
+                            light: '#f0e6d2',
+                            DEFAULT: '#c89b3c',
+                            dark: '#785a28',
+                        },
+                        hextech: {
+                            DEFAULT: '#0ac8b9',
+                            glow: '#005a82',
+                        },
+                        crimson: {
+                            DEFAULT: '#9b1b30',
+                            dark: '#5c0e1a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050a14;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(10, 200, 185, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 90%, rgba(155, 27, 48, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(200, 155, 60, 0.1) 0%, transparent 40%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animazione rotazione runica */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 24s linear infinite;
+        }
+
+        /* Animazione pulsazione bagliore */
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 12px rgba(10, 200, 185, 0.55)); }
+            50% { filter: drop-shadow(0 0 24px rgba(10, 200, 185, 0.9)); }
+        }
+        .rune-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        /* Animazione shake per codice errato */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Effetto neve / particelle magiche */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: rgba(240, 230, 210, 0.45);
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+            15% { opacity: 0.7; }
+            85% { opacity: 0.6; }
+            100% { transform: translateY(105vh) translateX(20px); opacity: 0; }
+        }
+
+        /* Cornice oro metallico stile Hextech */
+        .gold-border-box {
+            background: linear-gradient(145deg, rgba(16, 26, 48, 0.95), rgba(9, 14, 28, 0.98));
+            border: 2px solid #c89b3c;
+            box-shadow: 
+                0 0 30px rgba(0, 0, 0, 0.8),
+                inset 0 0 20px rgba(200, 155, 60, 0.12),
+                0 0 15px rgba(200, 155, 60, 0.25);
+        }
+
+        .hex-btn {
+            background: linear-gradient(180deg, #1e3b5c 0%, #091428 100%);
+            border: 2px solid #0ac8b9;
+            box-shadow: 0 0 15px rgba(10, 200, 185, 0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+            transition: all 0.25s ease;
+        }
+        .hex-btn:hover {
+            background: linear-gradient(180deg, #0ac8b9 0%, #005a82 100%);
+            box-shadow: 0 0 25px rgba(10, 200, 185, 0.65);
+            transform: translateY(-1px);
+        }
+        .hex-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Transizione fluide tra schermate */
+        .screen-transition {
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .screen-hidden {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="font-sans text-gold-light flex items-center justify-center p-4 sm:p-6">
+
+    <!-- Contenitore Particelle/Neve Magica -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <!-- Contenitore Principale -->
+    <main class="relative z-10 w-full max-w-md mx-auto">
+
+        <!-- ========================================== -->
+        <!-- SCHERMATA 1: BLOCCO CON CODICE SEGRETO     -->
+        <!-- ========================================== -->
+        <section id="lock-screen" class="screen-transition gold-border-box rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
+            <!-- Accento angoli natalizi/runici -->
+            <div class="absolute top-0 left-0 w-16 h-16 border-t-4 border-l-4 border-gold/60 rounded-tl-2xl pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-16 h-16 border-t-4 border-r-4 border-gold/60 rounded-tr-2xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-16 h-16 border-b-4 border-l-4 border-gold/60 rounded-bl-2xl pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-16 h-16 border-b-4 border-r-4 border-gold/60 rounded-br-2xl pointer-events-none"></div>
+
+            <!-- Icona Runa / Lucchetto Animato -->
+            <div class="relative w-24 h-24 mx-auto mb-5 flex items-center justify-center">
+                <!-- Cerchio runico rotante -->
+                <svg class="absolute inset-0 w-full h-full animate-spin-slow text-hextech/60" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
+                    <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="#c89b3c" stroke-width="1" stroke-opacity="0.7"/>
+                    <circle cx="50" cy="4" r="2.5" fill="#0ac8b9"/>
+                    <circle cx="50" cy="96" r="2.5" fill="#0ac8b9"/>
+                </svg>
+                <!-- Lucchetto centrale -->
+                <div class="rune-glow bg-midnight/90 border border-gold rounded-full p-4">
+                    <svg class="w-8 h-8 text-hextech" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        <circle cx="12" cy="16.5" r="1" fill="#c89b3c" stroke="none"></circle>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Badge top -->
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crimson-dark/80 border border-crimson/70 text-xs font-semibold tracking-widest uppercase text-gold-light mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-hextech animate-ping"></span>
+                Trasmissione Cifrata
+            </div>
+
+            <!-- Titolo e Sottotitolo -->
+            <h1 class="font-fantasy text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-gold-light via-gold to-gold-dark tracking-wide leading-tight mb-2">
+                BRIEFING RISERVATO:<br>IL DROP DI NATALE
+            </h1>
+            <p class="text-sm text-gold-light/75 mb-6 leading-relaxed">
+                Inserisci il codice di accesso per decifrare la missione.
+            </p>
+
+            <!-- Form Codice -->
+            <form id="unlock-form" class="space-y-4">
+                <div id="input-wrapper" class="relative">
+                    <input 
+                        type="text" 
+                        id="code-input" 
+                        placeholder="ES. XXXX-00" 
+                        autocomplete="off"
+                        autocapitalize="characters"
+                        spellcheck="false"
+                        class="w-full px-4 py-3.5 rounded-xl bg-abyss/90 border-2 border-gold-dark text-center text-lg font-bold tracking-[0.25em] text-hextech placeholder:text-gold-light/30 uppercase focus:outline-none focus:border-hextech focus:ring-2 focus:ring-hextech/30 transition-all"
+                    >
+                </div>
+
+                <!-- Messaggio di Errore (nascosto di default) -->
+                <p id="error-msg" class="hidden text-xs sm:text-sm font-medium text-red-400 bg-crimson-dark/60 border border-red-500/40 rounded-lg py-2 px-3">
+                    Accesso negato! Riprova prima di essere nerfato.
+                </p>
+
+                <!-- Pulsante Sblocco -->
+                <button 
+                    type="submit" 
+                    class="hex-btn w-full py-3.5 px-6 rounded-xl font-fantasy font-bold text-base sm:text-lg tracking-wider text-gold-light uppercase flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <svg class="w-5 h-5 text-hextech" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                    </svg>
+                    SBLOCCA DROP
+                </button>
+            </form>
+
+            <!-- Footnote discreta -->
+            <p class="mt-6 text-[11px] uppercase tracking-widest text-gold-light/40">
+                Giocatore Singolo • Protocollo Natalizio
+            </p>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SCHERMATA 2: BRIEFING SBLOCCATO            -->
+        <!-- ========================================== -->
+        <section id="briefing-screen" class="screen-transition screen-hidden gold-border-box rounded-2xl p-5 sm:p-6 text-center relative overflow-hidden">
+            
+            <!-- Badge Autorizzazione -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/80 border border-hextech text-[11px] sm:text-xs font-bold tracking-wider uppercase text-hextech mb-4 shadow-[0_0_15px_rgba(10,200,185,0.25)]">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                ACCESSO AUTORIZZATO — LIVELLO: ESTREMO
+            </div>
+
+            <!-- Contenitore Incorniciato in Oro per l'Immagine -->
+            <div class="relative rounded-xl p-1.5 bg-gradient-to-b from-gold via-gold-dark to-gold shadow-2xl mb-4">
+                <div class="relative rounded-lg overflow-hidden bg-abyss">
+                    
+                    <!-- Immagine principale del briefing (briefing.jpg) -->
+                    <img 
+                        id="briefing-img" 
+                        src="briefing.jpg" 
+                        alt="Briefing Riservato: Il Drop di Natale" 
+                        class="w-full h-auto block rounded-lg object-contain"
+                        onerror="handleImageFallback()"
+                    >
+
+                    <!-- Card Stilizzata di Fallback (visibile se briefing.jpg non viene trovata) -->
+                    <div id="fallback-card" class="hidden p-6 sm:p-7 text-center bg-gradient-to-b from-[#1a0f18] via-[#091428] to-[#0a0e1a] border border-gold/30 rounded-lg relative">
+                        <div class="text-gold mb-2 font-fantasy text-xs tracking-[0.2em] uppercase opacity-80">
+                            🎲 Missione: 3 Pacchi in Palio
+                        </div>
+                        <h2 class="font-fantasy text-xl sm:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-gold-light to-gold mb-4">
+                            Il Drop di Natale
+                        </h2>
+                        
+                        <div class="bg-gold-light/95 text-midnight rounded-xl p-4 sm:p-5 text-sm sm:text-base font-medium leading-relaxed shadow-inner border border-gold/60 text-left sm:text-center">
+                            <p class="mb-3">
+                                Setup confermato: 3 pacchi sul tavolo. La partita può <strong class="text-emerald-700 font-bold">BUFFARE</strong> la tua gloria con un tris leggendario… oppure <strong class="text-crimson font-bold">NERFARE</strong> il bottino fino a lasciarti a mani vuote prima ancora di scartare.
+                            </p>
+                            <p class="font-semibold text-midnight">
+                                Domani si vede se reggi l’azzardo o se esci eliminato con un Natale a mani vuote.
+                            </p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-gold/20 text-[11px] uppercase tracking-widest text-gold/70 font-semibold">
+                            Giocatore Singolo • Difficoltà: Estremo
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Pulsante discreto per caricare l'immagine dal dispositivo (visibile in fallback) -->
+            <div id="upload-wrapper" class="hidden mb-4">
+                <input type="file" id="image-upload" accept="image/*" class="hidden">
+                <label 
+                    for="image-upload" 
+                    class="inline-flex items-center gap-1.5 text-xs text-gold-light/70 hover:text-hextech border border-gold-dark/60 hover:border-hextech/60 rounded-lg px-3 py-2 cursor-pointer transition-colors"
+                >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    Carica l'immagine del briefing dal dispositivo
+                </label>
+            </div>
+
+            <!-- Pulsante Blocca di Nuovo -->
+            <button 
+                id="lock-again-btn" 
+                type="button" 
+                class="w-full py-3 px-4 rounded-xl border border-gold/40 bg-midnight/80 hover:bg-crimson-dark/60 hover:border-crimson text-gold-light/90 text-sm font-semibold tracking-wider uppercase transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Blocca di nuovo
+            </button>
+
+        </section>
+
+    </main>
+
+    <script>
+        // Codice segreto predefinito (case-insensitive)
+        const SECRET_CODE = 'OCA-12';
+
+        // Riferimenti DOM
+        const lockScreen = document.getElementById('lock-screen');
+        const briefingScreen = document.getElementById('briefing-screen');
+        const unlockForm = document.getElementById('unlock-form');
+        const codeInput = document.getElementById('code-input');
+        const inputWrapper = document.getElementById('input-wrapper');
+        const errorMsg = document.getElementById('error-msg');
+        const lockAgainBtn = document.getElementById('lock-again-btn');
+        
+        const briefingImg = document.getElementById('briefing-img');
+        const fallbackCard = document.getElementById('fallback-card');
+        const uploadWrapper = document.getElementById('upload-wrapper');
+        const imageUpload = document.getElementById('image-upload');
+
+        // Funzione di fallback se briefing.jpg non viene caricata
+        function handleImageFallback() {
+            briefingImg.classList.add('hidden');
+            fallbackCard.classList.remove('hidden');
+            uploadWrapper.classList.remove('hidden');
+        }
+
+        // Gestione caricamento immagine locale dal dispositivo
+        imageUpload.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                briefingImg.src = e.target.result;
+                briefingImg.classList.remove('hidden');
+                fallbackCard.classList.add('hidden');
+                uploadWrapper.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Gestione sblocco tramite form (supporta anche il tasto Invio)
+        unlockForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const userCode = codeInput.value.trim().toUpperCase();
+
+            if (userCode === SECRET_CODE) {
+                // Codice corretto: nascondi errori e avvia transizione
+                errorMsg.classList.add('hidden');
+                codeInput.blur();
+                
+                lockScreen.classList.add('screen-hidden');
+                setTimeout(() => {
+                    briefingScreen.classList.remove('screen-hidden');
+                }, 150);
+            } else {
+                // Codice errato: mostra errore e attiva animazione shake
+                errorMsg.classList.remove('hidden');
+                inputWrapper.classList.remove('animate-shake');
+                void inputWrapper.offsetWidth; // Forza il reflow per riavviare l'animazione
+                inputWrapper.classList.add('animate-shake');
+                codeInput.select();
+            }
+        });
+
+        // Nascondi il messaggio d'errore mentre l'utente riscrive
+        codeInput.addEventListener('input', function() {
+            if (!errorMsg.classList.contains('hidden')) {
+                errorMsg.classList.add('hidden');
+            }
+        });
+
+        // Gestione pulsante "Blocca di nuovo"
+        lockAgainBtn.addEventListener('click', function() {
+            briefingScreen.classList.add('screen-hidden');
+            codeInput.value = '';
+            errorMsg.classList.add('hidden');
+            
+            setTimeout(() => {
+                lockScreen.classList.remove('screen-hidden');
+                codeInput.focus();
+            }, 150);
+        });
+
+        // Genera fiocchi di neve / particelle magiche sullo sfondo
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            const symbols = ['❄', '✦', '•', '✧'];
+            const count = 24;
+
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+                flake.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                flake.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(flake);
+            }
+        }
+
+        window.addEventListener('load', createSnowflakes);
+    </script>
+</body>
+</html>
